@@ -2,9 +2,9 @@ name: Go Build and Test
 
 on:
   push:
-    branches: [main, diploma-project]
+    branches: [main, diploma-submission]
   pull_request:
-    branches: [main]
+    branches: [main, diploma-submission]
 
 jobs:
   build:
