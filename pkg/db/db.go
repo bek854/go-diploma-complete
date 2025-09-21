@@ -168,3 +168,16 @@ func UpdateTaskDate(id, date string) error {
 
 	return fmt.Errorf("задача не найдена")
 }
+
+// Создание таблицы если не существует
+func createTable() error {
+    query := `CREATE TABLE IF NOT EXISTS scheduler (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        date TEXT NOT NULL,
+        title TEXT NOT NULL,
+        comment TEXT,
+        repeat TEXT
+    )`
+    _, err := db.Exec(query)
+    return err
+}
